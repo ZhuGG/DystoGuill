@@ -1,49 +1,38 @@
-# Bail Noir - Guillotière
+# DystoGuill — Dernière fréquence
 
-**Bail Noir** est une courte enquête noire et dystopique située dans le quartier lyonnais de la Guillotière.
+![Mymy et la Guillotière](assets/frequence/title.webp)
 
-Nora, ancienne organisatrice de locataires, disparaît quelques heures avant une évacuation. La Régie des Quartiers Calmes transforme des habitants bien réels en « départs volontaires ». Le joueur doit choisir entre sauver Nora, publier le dossier ou protéger le quartier au prix d’un compromis sale.
+**02 h 10, place du Pont.** Une cabine sonne. À l’autre bout du fil, Anette repasse le dernier appel de ton frère. Tu n’avais pas entendu sa voix depuis six ans. À trois heures, la Régie ouvrira de nouveau la vanne.
 
-## Lancer le jeu
+Tu joues Mymy, la voix de Radio Guille. Ce jeu d’enquête en français se déroule dans une Guillotière fictive, après une première crue. Il propose trois voies, sept fins et cinq stickers à découvrir.
 
-Ouvrez `index.html` dans un navigateur ou servez le dossier localement:
+## Jouer
 
-```powershell
-python -m http.server 4173 --bind 127.0.0.1
-```
+Télécharge le dossier complet de cette branche, décompresse-le et ouvre `index.html`. Le jeu fonctionne hors ligne, sans compte ni installation. Pour le servir sur ton ordinateur, tu peux aussi exécuter `python -m http.server 4187 --bind 127.0.0.1` dans le dossier, puis ouvrir [la page locale](http://127.0.0.1:4187/).
 
-Puis ouvrez `http://127.0.0.1:4173`.
+- Commence par la cabine. Sur mobile, fais glisser le décor ou utilise les raccourcis sous l’image.
+- Le carnet indique les préparatifs de chaque voie. Le plan du quartier permet de se déplacer gratuitement.
+- Tu as cinq interventions. Seules les actions marquées **+10 min** font avancer l’heure. Les erreurs, les indices et la lecture ne coûtent rien.
+- À 02 h 40, Anette propose son aide. Tu peux la rappeler depuis le carnet jusqu’à l’intervention suivante.
+- Sur le toit, vérifie les conséquences avant de transmettre. Rembobine une intervention pour changer de piste.
+- Les archives du menu conservent les fins et les stickers. Fais tourner les cassettes ou retourne-les pour lire leur verso.
 
-## Piliers du jeu
+Le clavier fonctionne avec Tab, Entrée et les flèches. Échap ferme une fenêtre ou ouvre la pause. La radio se règle au curseur, aux boutons ou par appui prolongé. Dans les deux appareils, les indices progressifs permettent d’aller jusqu’au réglage automatique.
 
-- **Un retour personnel:** chaque profil porte une dette différente envers la Guillotière.
-- **Preuves ou protection:** le joueur arbitre entre publication, témoins, sécurité de Nora et pression.
-- **Le réseau de Kabé:** Chacha trie les rumeurs, Anto garde le seuil et Mymy fait circuler les alertes, les faveurs et les dettes.
-- **Un coût moral:** Kabé protège, mais aucune protection n’est gratuite.
-- **Plusieurs fins:** publication, sauvetage de Nora, marché avec Antoine ou échec sous couvre-feu.
-- **Une ambiance incarnée:** scènes illustrées, effets sonores et doublages courts ponctuent les moments clés.
+La sauvegarde automatique utilise `dystoguill_fm_v1` dans le stockage local du navigateur. Les parties ouvertes depuis un fichier et depuis un serveur peuvent utiliser des espaces distincts. En cas de stockage bloqué, la partie reste en mémoire pendant la session. Le jeu ne lit ni n’écrase l’ancienne partie `bail_noir_v2`.
 
-## Structure
+## Fabrication
 
-- `index.html`: structure de l’application et fenêtres de dialogue.
-- `styles/main.css`: interface responsive, animations, dossier et dés.
-- `scripts/app.js`: affichage, sauvegarde, dés, inventaire, contacts, sons et réseau de Kabé.
-- `scripts/data/scenes.js`: scènes, choix, variations de profil et fins.
-- `scripts/data/kabe.js`: actions sociales de Kabé, dont celles de Mymy.
-- `scripts/data/arch.js`: profils des protagonistes.
-- `scripts/data/state.js`: état du jeu, objets, relations et sélection des fins.
-- `assets/bail-noir/`: images et fichiers audio.
+Les photomontages de `assets/frequence/` reprennent notamment le portrait de Mymy, la place du Pont, les berges, le bar, Kabé et l’antenne de la Régie de [Bail Noir](https://github.com/ZhuGG/DystoGuill/tree/452b8510af1acebb7b0e40daa60ffaebc7abc924). Les originaux restent dans `assets/bail-noir/`. Les portraits de Mika et d’Anette apparaissent aussi dans le jeu. Barlow Condensed est fourni avec sa [licence OFL](assets/frequence/OFL-Barlow.txt).
 
-## Vérification manuelle
+- `scripts/story.js` contient le récit, les actions, le calcul des issues et la validation des sauvegardes.
+- `scripts/app.js` gère les scènes, les commandes, les dialogues et la persistance.
+- `scripts/radio.js`, `patchbay.js` et `mixtape.js` portent les trois manipulations.
+- `scripts/art.js`, `stickers.js`, `weather.js` et `cartridge.js` dessinent le lettrage, les collages, les particules en perspective et les cassettes en volume.
+- `scripts/sound.js` synthétise la musique, la pluie et les bruitages avec Web Audio. Les dialogues sont écrits.
 
-Il n’existe pas encore de tests automatisés. Après une modification:
+## Vérification
 
-- choisir chacun des trois profils;
-- atteindre Kabé et utiliser au moins une action du réseau;
-- déclencher puis résoudre un test de dés;
-- entrer dans la Régie par au moins un chemin;
-- vérifier une fin de publication, une fin centrée sur Nora et le marché avec Antoine;
-- contrôler les doublages de Mymy, Nora et Antoine;
-- tester les largeurs ordinateur et mobile sans débordement de texte.
+Avec Node.js 20 ou plus récent, lance `npm test`. Aucune dépendance à installer. Les tests parcourent 15 120 ordres d’intervention pour chacun des trois choix concernant Anette, soit 45 360 parcours. Ils vérifient les sept fins, les sauvegardes, les retours en arrière et les conditions du dernier appel.
 
-La progression est enregistrée dans le stockage local du navigateur sous la clé `bail_noir_v2`.
+Pour contrôler l’interface, essaie une partie au clavier puis une au toucher. Teste les trois instruments, le rechargement en cours de partie, les réglages de son et de mouvement, la collecte d’un sticker et le retournement d’une cassette dans les archives.

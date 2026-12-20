@@ -1,193 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BAIL NOIR — Guillotière</title>
-<link rel="stylesheet" href="styles/main.css">
-</head>
-<body data-view="all">
-<div class="paperGrain"></div>
-<header class="header" data-collapsed="false">
-  <div class="headerTop">
-    <div class="title">BAIL NOIR — <span id="loc">Guillotière</span></div>
-    <div class="headerControls">
-      <button class="iconBtn dossierAccess" id="dossierToggle" type="button" aria-expanded="false" aria-controls="dossierDrawer">Ouvrir le dossier</button>
-      <button class="iconBtn audioBtn" id="audioToggle" type="button" aria-pressed="false" aria-label="Couper les sons">SFX</button>
-    </div>
-    <div class="subtitle">Une enquête sociale nocturne avant évacuation administrative.</div>
-  </div>
-  <div class="headerMeta" id="headerMeta">
-    <p class="headerLore">Nora a disparu après avoir découvert des baux falsifiés. À 6 h, la Régie des Quartiers Calmes vide la Place du Pont.</p>
-    <div class="headerTicker" aria-hidden="true"><span>AVIS // occupation requalifiée // audiences différées // départ volontaire confirmé // dossier incomplet // témoin à protéger //</span></div>
-    <div class="row headerBadges">
-      <span class="badge">Stress <span id="stressVal">2</span>/5</span>
-      <span class="badge">État <span id="hpVal">5</span>/5</span>
-      <span class="badge">Levier <span id="levierVal">2</span></span>
-      <span class="badge">Preuves <span id="preuveVal">1</span></span>
-    </div>
-  </div>
-</header>
-
-<main class="grid frame">
-  <aside class="col dossierDrawer" id="dossierDrawer" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" aria-hidden="true">
-    <div class="dossierHead">
-      <div><span class="kicker">Pièces actives</span><strong id="dossierTitle">Dossier d'enquête</strong></div>
-      <button class="iconBtn" id="dossierClose" type="button" aria-label="Fermer le dossier">Fermer</button>
-    </div>
-    <div class="dossierTabs" role="tablist" aria-label="Sections du dossier">
-      <button class="dossierTab" id="tab-status" type="button" role="tab" aria-selected="true" aria-controls="pane-status" data-dossier-tab="status">Situation</button>
-      <button class="dossierTab" id="tab-map" type="button" role="tab" aria-selected="false" aria-controls="pane-map" data-dossier-tab="map">Carte & objets</button>
-      <button class="dossierTab" id="tab-case" type="button" role="tab" aria-selected="false" aria-controls="pane-case" data-dossier-tab="case">Preuves & contacts</button>
-      <button class="dossierTab" id="tab-game" type="button" role="tab" aria-selected="false" aria-controls="pane-game" data-dossier-tab="game">Partie</button>
-    </div>
-    <div class="dossierContent">
-      <section class="dossierPane" id="pane-status" role="tabpanel" aria-labelledby="tab-status" data-dossier-pane="status">
-        <div class="sectionTitle">Profil</div>
-        <div class="row" id="statsRow"></div>
-        <div class="resbar">
-          <div class="res"><div class="lbl">Stress</div><div class="meter"><div class="fill bad" id="stressFill" style="width:40%"></div></div></div>
-          <div class="res"><div class="lbl">État</div><div class="meter"><div class="fill" id="hpFill" style="width:100%"></div></div></div>
-        </div>
-        <div class="sectionTitle">Pression</div>
-        <div class="pressureClock" id="pressureClock" aria-live="polite"></div>
-      </section>
-      <section class="dossierPane" id="pane-map" role="tabpanel" aria-labelledby="tab-map" data-dossier-pane="map" hidden>
-        <div class="sectionTitle">Carte d'enquête</div>
-        <div class="caseMap" id="caseMap" aria-label="Carte d'enquête"></div>
-        <div class="sectionTitle">Inventaire</div>
-        <div class="inventoryGrid" id="inventoryGrid" aria-live="polite"></div>
-      </section>
-      <section class="dossierPane" id="pane-case" role="tabpanel" aria-labelledby="tab-case" data-dossier-pane="case" hidden>
-        <div class="sectionTitle">Preuves et chronologie</div>
-        <div class="timeline" id="timeline"></div>
-        <div class="sectionTitle">Contacts</div>
-        <div class="casePanel" id="casePanel"></div>
-        <div class="sectionTitle">Journal des dés</div>
-        <div class="log" id="log"></div>
-      </section>
-      <section class="dossierPane" id="pane-game" role="tabpanel" aria-labelledby="tab-game" data-dossier-pane="game" hidden>
-        <div class="sectionTitle">Sauvegarde et partie</div>
-        <p class="sectionIntro">Exporte le dossier, reprends une sauvegarde ou recommence l'enquête.</p>
-        <div class="saveActions">
-          <button class="btn primary" id="btnExport" type="button">Exporter la sauvegarde</button>
-          <button class="btn subtle" id="btnImport" type="button">Importer une sauvegarde</button>
-          <button class="btn danger" id="btnReset" type="button">Recommencer</button>
-        </div>
-      </section>
-    </div>
-  </aside>
-
-  <section class="col mid">
-    <div class="pad">
-      <div class="sceneDeck" aria-label="État de la scène">
-        <div>
-          <span class="kicker">Scène courante</span>
-          <strong id="sceneVal">Retour</strong>
-        </div>
-        <div>
-          <span class="kicker">Objectif actif</span>
-          <strong id="objectiveText">Retrouver Nora avant l'évacuation de 6 h.</strong>
-        </div>
-        <div class="pulseStack" aria-label="Ressources">
-          <span>Levier <b id="deckLevierVal">2</b></span>
-          <span>Preuves <b id="deckPreuveVal">1</b></span>
-        </div>
-      </div>
-      <div class="storyImage">
-        <img id="storyImg" loading="lazy" src="assets/bail-noir/place-du-pont.png" alt="">
-        <div class="legend" id="imgLegend">Place du Pont - avis d'évacuation</div>
-      </div>
-      <div class="storyBody">
-        <h2 id="storyTitle">Retour</h2>
-        <div id="storyText"></div>
-        <div class="choices" id="choices"></div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<nav class="mobilebar" aria-label="Accès rapide">
-  <button class="tabbtn" data-close-dossier>Histoire</button>
-  <button class="tabbtn" data-open-dossier="map">Carte</button>
-  <button class="tabbtn" data-open-dossier="case">Preuves</button>
-  <button class="tabbtn" data-open-dossier="game">Partie</button>
-</nav>
-
-<div id="diceOverlay" role="dialog" aria-modal="true" aria-labelledby="diceTitle"><div class="diceWrap">
-  <div class="diceHeader">
-    <span class="kicker">Dossier animé</span>
-    <strong id="diceTitle">2d6 — contrôle de terrain</strong>
-  </div>
-  <div class="diceTable">
-    <div class="die modernDie" id="d1" data-face="1" aria-label="Dé 1"></div>
-    <div class="die modernDie" id="d2" data-face="1" aria-label="Dé 2"></div>
-  </div>
-  <div id="diceModifiers" class="diceModifiers" role="group" aria-label="Ressources pour ce test"></div>
-  <div class="row diceActions">
-    <button class="btn primary" id="btnRollDice">Lancer</button>
-    <button class="btn" id="btnResolveDice" style="display:none">Continuer</button>
-  </div>
-  <div id="diceInfo" class="small" aria-live="polite"></div>
-</div></div>
-
-<div id="introModal" class="modalScreen" role="dialog" aria-modal="true" aria-labelledby="introModalTitle">
-  <div class="modalBox introBox">
-    <h2 id="introModalTitle">BAIL NOIR — Préambule</h2>
-    <p class="introLead">Tu reviens à la Guillotière après un message de Nora, ancienne organisatrice de locataires. Elle a découvert que la Régie des Quartiers Calmes déclare des habitants "partis volontaires" avant même les audiences.</p>
-    <p class="introLead">Nora a disparu. À 6 h, la Place du Pont doit être évacuée. Il faut retrouver la personne, le dossier, ou assez de preuves pour empêcher la ville d'effacer les vivants proprement.</p>
-    <div class="introColumns">
-      <div>
-        <h3>Ce qui menace le quartier</h3>
-        <ul>
-          <li>Des baux réécrits par algorithme.</li>
-          <li>Des vigiles privés payés pour éviter les témoins.</li>
-          <li>Une administration qui appelle violence "médiation".</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Ta marge de manoeuvre</h3>
-        <ul>
-          <li>Accumuler des preuves.</li>
-          <li>Utilisér des leviers sans tout brûler.</li>
-          <li>Faire parler Chacha, Mymy, Anto et les lieux.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="introNote">Les anciennes sauvegardes sont ignorées. Bail Noir utilise un nouveau dossier local.</div>
-    <div class="row introActions"><button class="btn primary" id="btnChooseArch">Choisir un profil</button></div>
-  </div>
-</div>
-
-<div id="archModal" class="modalScreen" role="dialog" aria-modal="true" aria-labelledby="archModalTitle" style="display:none" aria-hidden="true">
-  <div class="modalBox">
-    <h2 id="archModalTitle">Choisis ton profil</h2>
-    <div class="arches" id="archList"></div>
-    <div class="row modalActions">
-      <button class="btn" id="btnRandom">Au hasard</button>
-      <button class="btn primary" id="btnConfirm" disabled>Valider</button>
-    </div>
-  </div>
-</div>
-
-<div id="kabeGameModal" class="modalScreen" role="dialog" aria-modal="true" aria-labelledby="kabeGameModalTitle" style="display:none" aria-hidden="true">
-  <div class="modalBox kabeGameBox">
-    <h2 id="kabeGameModalTitle">Réseau de Kabé</h2>
-    <p class="kabeGameIntro">Kabé n'est pas une réserve de bonus. C'est un réseau de personnes : tu demandes un geste précis, tu paies un coût, puis le réseau se souvient de ce qu'il a risqué pour toi.</p>
-    <div class="kabeGuide" aria-label="Comment utiliser Kabé">
-      <span><b>1</b> Lis l'effet</span><span><b>2</b> Paie le coût</span><span><b>3</b> Assume la dette ou le risque</span>
-    </div>
-    <div id="kabeGamePrompt" class="kabeGamePrompt"></div>
-    <div id="kabeGamePalette" class="kabeGamePalette" role="group" aria-live="polite"></div>
-    <div id="kabeGameSequence" class="kabeGameSequence" aria-live="polite"></div>
-    <div id="kabeGameMessage" class="kabeGameMessage" role="status" aria-live="polite"></div>
-    <div class="row kabeGameActions">
-      <button class="btn primary" id="kabeGameClose" type="button">Fermer</button>
-    </div>
-  </div>
-</div>
-
-<script type="module" src="scripts/app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#131310">
+    <title>DystoGuill — Dernière fréquence</title>
+    <meta name="description" content="Une enquête radio à la Guillotière. Cinq interventions avant la crue, sept dénouements dans un Lyon d’encre et de papier.">
+    <link rel="icon" href="assets/frequence/signal.svg" type="image/svg+xml">
+    <meta name="color-scheme" content="dark">
+    <link rel="preload" href="assets/frequence/title.webp" as="image">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/radio.css">
+    <link rel="stylesheet" href="styles/patchbay.css">
+    <script defer src="scripts/story.js"></script>
+    <script defer src="scripts/sound.js"></script>
+    <script defer src="scripts/weather.js"></script>
+    <script defer src="scripts/stickers.js"></script>
+    <script defer src="scripts/radio.js"></script>
+    <script defer src="scripts/patchbay.js"></script>
+    <script defer src="scripts/mixtape.js"></script>
+    <script defer src="scripts/cartridge.js"></script>
+    <script defer src="scripts/art.js"></script>
+    <script defer src="scripts/app.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="filters" aria-hidden="true">
+      <defs>
+        <filter id="toner" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".41" numOctaves="3" seed="12" result="grain"/>
+          <feDisplacementMap in="SourceGraphic" in2="grain" scale="4" xChannelSelector="R" yChannelSelector="B" result="ink"/>
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 0 0 0 -1.05" result="holes"/>
+          <feComposite operator="in" in="ink" in2="holes"/>
+        </filter>
+      </defs>
+    </svg>
+    <main id="stage" tabindex="-1">
+      <noscript>Active JavaScript pour jouer à DystoGuill.</noscript>
+    </main>
+    <canvas id="weather" aria-hidden="true"></canvas>
+    <dialog aria-labelledby="modalTitle" id="modal"></dialog>
+    <div role="status" id="status"></div>
+  </body>
 </html>
