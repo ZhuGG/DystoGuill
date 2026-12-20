@@ -1,0 +1,9 @@
+{
+  "name": "dystoguill",
+  "version": "3.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/story.test.cjs"
+  }
+}
